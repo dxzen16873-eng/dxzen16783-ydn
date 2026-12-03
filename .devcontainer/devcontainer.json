@@ -1,0 +1,5 @@
+{
+  "name": "Hermes",
+  "postCreateCommand": "bash /workspaces/dxzen16783-ydn/.devcontainer/hermes-autostart.sh",
+  "postStartCommand": "bash /workspaces/dxzen16783-ydn/.devcontainer/hermes-autostart.sh"
+}
