@@ -21,3 +21,13 @@ if [ -x "$HOME/.local/bin/hermes" ]; then
 echo "$(date -u +%FT%TZ) starting gateway" >> /workspaces/.hermes-autostart.log
   nohup "$HOME/.local/bin/hermes" gateway run >/tmp/hermes-gateway.log 2>&1 &
 fi
+# One retry: wait 60s, check if the gateway is up; if not, start it once more.
+sleep 60
+if pgrep -f "gateway run" >/dev/null 2>&1; then
+  echo "$(date -u +%FT%TZ) gateway running" >> /workspaces/.hermes-autostart.log
+  exit 0
+fi
+echo "$(date -u +%FT%TZ) gateway not running after 60s, retrying once" >> /workspaces/.hermes-autostart.log
+if [ -x "$HOME/.local/bin/hermes" ]; then
+  nohup "$HOME/.local/bin/hermes" gateway run >>/tmp/hermes-gateway.log 2>&1 &
+fi
